@@ -1,23 +1,11 @@
-CXX = g++
-CXXFLAGS = -Wall -std=c++11
+all:test_ brazo_robotico
 
-OBJ = main.o RoboticArm.o
-EXEC = brazo_robotico
-
-all: $(EXEC)
-
-$(EXEC): $(OBJ)
-	$(CXX) $(CXXFLAGS) -o $(EXEC) $(OBJ)
-
-main.o: main.cpp Brazo_Robotico.h
-	$(CXX) $(CXXFLAGS) -c main.cpp
-
-RoboticArm.o: RoboticArm.cpp Brazo_Robotico.h
-	$(CXX) $(CXXFLAGS) -c RoboticArm.cpp
+brazo_robotico: main.cpp RoboticArm.cpp Brazo_Robotico.h
+	g++ -o test_brazo_robotico main.cpp RoboticArm.cpp
 
 test: all
-	./$(EXEC)
+	./test_brazo_robotico
 
 clean:
-	rm -f $(OBJ) $(EXEC)
+	rm -f test_brazo_robotico *.o *.gch
 
